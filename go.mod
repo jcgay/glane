@@ -3,7 +3,7 @@ module github.com/jcgay/glane
 go 1.27.1
 
 require (
-	github.com/crgimenes/glaze v0.0.86
+	github.com/crgimenes/glaze v0.0.88
 	github.com/go-shiori/go-readability v0.0.0-20251205110129-5db1dc9836f0
 	modernc.org/sqlite v1.63.0
 )
