@@ -10,7 +10,9 @@ glane app
 
 On Linux it needs WebKitGTK (`apt install libwebkit2gtk-4.1-0` on
 Debian/Ubuntu); macOS ships what it needs. Links open in your default
-browser.
+browser. On macOS the usual shortcuts work: Cmd+Q quits, Cmd+W closes the
+window (which also quits), Cmd+H hides, Cmd+M minimizes, and Cmd+C/V/X/A/Z
+edit text.
 
 ## Launch it like an app
 

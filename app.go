@@ -15,6 +15,7 @@ import (
 	"time"
 
 	"github.com/crgimenes/glaze"
+	"github.com/crgimenes/glaze/menu"
 	"github.com/jcgay/glane/internal/store"
 	"github.com/jcgay/glane/internal/web"
 )
@@ -66,6 +67,33 @@ func cmdApp(args []string) {
 	w.SetTitle("glane")
 	w.SetSize(1200, 800, glaze.HintNone)
 	w.Navigate(url)
+	// AppKit only knows Cmd+Q, Cmd+W or Cmd+C/V/X as main-menu key
+	// equivalents, and glaze installs no menu. Built before Run with a nil
+	// Dispatch, as the package requires; on error, keep going without.
+	// macOS only: Windows would draw a bar with an empty Edit menu, Linux
+	// would turn Ctrl+Q into an instant quit.
+	if runtime.GOOS == "darwin" {
+		_, _ = menu.Set([]menu.Item{
+			{Title: "glane", Submenu: []menu.Item{
+				{Title: "Hide glane", Shortcut: "cmd+h", Selector: "hide:"},
+				{Separator: true},
+				{Title: "Quit glane", Shortcut: "cmd+q", OnClick: w.Terminate},
+			}},
+			{Title: "Edit", Submenu: []menu.Item{
+				{Title: "Undo", Shortcut: "cmd+z", Selector: "undo:"},
+				{Title: "Redo", Shortcut: "cmd+shift+z", Selector: "redo:"},
+				{Separator: true},
+				{Title: "Cut", Shortcut: "cmd+x", Selector: "cut:"},
+				{Title: "Copy", Shortcut: "cmd+c", Selector: "copy:"},
+				{Title: "Paste", Shortcut: "cmd+v", Selector: "paste:"},
+				{Title: "Select All", Shortcut: "cmd+a", Selector: "selectAll:"},
+			}},
+			{Title: "Window", Submenu: []menu.Item{
+				{Title: "Minimize", Shortcut: "cmd+m", Selector: "performMiniaturize:"},
+				{Title: "Close", Shortcut: "cmd+w", Selector: "performClose:"},
+			}},
+		}, menu.Options{})
+	}
 	w.Run()
 	w.Destroy()
 
